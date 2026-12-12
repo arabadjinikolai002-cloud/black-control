@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111116">
+<title>BLACK CONTROL | YAROSLAVL</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0c0c11;--panel:#17171f;--panel2:#20202a;--line:#30303b;--red:#e32636;--red2:#a81020;--txt:#f4f4f6;--muted:#9a9aa7;--green:#42c987;--gold:#e4b85e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#4a101b 0,transparent 36%),var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:16px 14px 92px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#f13b49,#790b18);display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 8px 24px #b20d2638;border:1px solid #ff778044}
+.brand h1{font-size:15px;letter-spacing:1.1px;margin:0;font-weight:900}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.status{font-size:11px;color:#c8c8d0;background:#1b1b24;border:1px solid var(--line);border-radius:30px;padding:7px 10px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+.hero{background:linear-gradient(115deg,#281017,#17171f 65%);border:1px solid #5a222c;border-radius:20px;padding:19px;position:relative;overflow:hidden;margin-bottom:15px}
+.hero:after{content:"BC";position:absolute;right:12px;top:-28px;font-size:125px;font-weight:1000;color:#ffffff08;letter-spacing:-12px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#ff9aa3;font-weight:800}.hero h2{font-size:23px;margin:7px 0 4px}.hero p{margin:0;color:#c2b9be;font-size:12px;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 17px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.stat .n{font-size:23px;font-weight:850}.stat .l{font-size:11px;color:var(--muted);margin-top:3px}
+.section{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section h3{margin:0;font-size:15px}.section span{color:var(--muted);font-size:11px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:linear-gradient(145deg,#1c1c25,#15151c);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:82px;text-align:left;color:var(--txt)}.tile:active,.nav button:active{transform:scale(.985)}.tile .ico{font-size:20px}.tile b{display:block;margin-top:7px;font-size:13px}.tile small{color:var(--muted);font-size:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#292932;color:#d6d6df;border:1px solid #393943}.pill.red{background:#40151d;color:#ff9aa3;border-color:#702632}.pill.green{background:#123526;color:#83e6b5;border-color:#235a40}
+.list{display:grid;gap:9px}.person{display:flex;align-items:center;gap:11px;padding:11px;background:#1d1d26;border:1px solid #30303a;border-radius:13px}.avatar{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,#a91b2a,#431018);display:grid;place-items:center;font-weight:900}.person .info{flex:1;min-width:0}.person b{font-size:13px}.person small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.person .days{text-align:right;font-weight:800;font-size:14px}.person .days small{font-weight:400}
+.btn{border:0;border-radius:11px;padding:10px 13px;background:var(--red);color:white;font-weight:750;font-size:12px}.btn.secondary{background:#292932;border:1px solid #41414d}.btn.ghost{background:transparent;border:1px solid var(--line);color:#ddd}.btn.full{width:100%}
+input,select,textarea{width:100%;background:#101016;border:1px solid #383843;border-radius:10px;padding:11px;color:var(--txt);outline:none;margin:5px 0 10px}label{font-size:11px;color:#c2c2cc}textarea{min-height:70px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111117ee;backdrop-filter:blur(16px);border-top:1px solid #30303b;display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.navinner{display:grid;grid-template-columns:repeat(5,1fr);width:min(650px,100%);gap:4px}.nav button{border:0;background:transparent;color:#858591;padding:7px 2px;border-radius:10px;font-size:9px}.nav button span{display:block;font-size:17px;margin-bottom:3px}.nav button.active{color:#ff6976;background:#37131a}
+.view{display:none}.view.active{display:block}.empty{color:var(--muted);text-align:center;padding:25px 8px;font-size:12px}
+.notice{border-left:3px solid var(--gold);padding:9px 11px;background:#292316;border-radius:8px;color:#e8d3a7;font-size:11px;margin-top:10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.sheet{width:min(560px,100%);max-height:90vh;overflow:auto;background:#191920;border:1px solid #41414c;border-radius:20px;padding:17px}.sheet h3{margin:0 0 14px}.close{float:right;background:#2c2c35;border:0;color:white;border-radius:8px;padding:6px 10px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.app{padding-top:24px}.hero{padding:25px}.hero h2{font-size:29px}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}.status{font-size:9px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">BC</div><div><h1>BLACK CONTROL</h1><small>YAROSLAVL • ORGANIZATION SYSTEM</small></div></div><div class="status"><i class="dot"></i>СИСТЕМА АКТИВНА</div></header>
+<section class="hero"><div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h2>Контроль организаций</h2><p>Единое пространство для кураторов, следящих и лидеров. Сроки, нормы, репутация и отчётность.</p></section>
+<div class="grid">
+<div class="stat"><div class="n" id="statPlayers">0</div><div class="l">Игроков в системе</div></div>
+<div class="stat"><div class="n" id="statLeaders">0</div><div class="l">Лидеров организаций</div></div>
+<div class="stat"><div class="n" id="statDue">0</div><div class="l">Скоро перевод</div></div>
+<div class="stat"><div class="n" id="statInactive">0</div><div class="l">Неактивных</div></div>
+</div>
+<main>
+<section class="view active" id="home">
+<div class="section"><h3>Быстрый доступ</h3><span>YAROSLAVL</span></div>
+<div class="tiles">
+<button class="tile" onclick="go('players')"><span class="ico">👤</span><b>Игроки и сроки</b><small>Карточки, дни на посту</small></button>
+<button class="tile" onclick="go('norms')"><span class="ico">📊</span><b>Нормы следящих</b><small>Выполнение и активность</small></button>
+<button class="tile" onclick="go('reports')"><span class="ico">📋</span><b>Отчётность</b><small>Ежедневные и недельные</small></button>
+<button class="tile" onclick="go('access')"><span class="ico">🔐</span><b>Доступы</b><small>Роли и разрешения</small></button>
+</div>
+<div class="section"><h3>Последние события</h3><span id="eventCount">0 записей</span></div>
+<div class="panel" id="events"><div class="empty">Пока нет действий. Добавленные записи появятся здесь.</div></div>
+<div class="notice">Демонстрационный режим: данные сохраняются в памяти браузера этого устройства. Для общей работы всех сотрудников потребуется подключить серверную базу данных.</div>
+</section>
+<section class="view" id="players">
+<div class="section"><h3>Карточки игроков</h3><button class="btn" onclick="openPlayer()">＋ Добавить</button></div>
+<div class="panel"><input id="playerSearch" placeholder="Поиск по нику или организации..." oninput="renderPlayers()"><div class="list" id="playerList"></div></div>
+</section>
+<section class="view" id="norms">
+<div class="section"><h3>Нормы следящих</h3><span>Контроль выполнения</span></div>
+<div class="panel"><div class="row"><b>Сводка по следящим</b><span class="pill">ручной учёт</span></div><div class="list" id="normList"></div><button class="btn full" style="margin-top:12px" onclick="openNorm()">＋ Добавить / обновить норму</button></div>
+</section>
+<section class="view" id="reports">
+<div class="section"><h3>Отчётность</h3><span>День / неделя</span></div>
+<div class="panel"><label>Тип отчёта</label><select id="reportType"><option>Ежедневный отчёт</option><option>Недельный отчёт</option></select><label>Организация / сотрудник</label><input id="reportWho" placeholder="Например, ГИБДД / Nick_Name"><label>Содержание отчёта</label><textarea id="reportBody" placeholder="Выполненные задачи, итоги, замечания..."></textarea><button class="btn full" onclick="addReport()">Сохранить отчёт</button></div>
+<div class="section"><h3>Сохранённые отчёты</h3></div><div class="panel" id="reportList"><div class="empty">Отчётов пока нет.</div></div>
+</section>
+<section class="view" id="access">
+<div class="section"><h3>Управление доступами</h3><span>Роли системы</span></div>
+<div class="panel"><label>Telegram ID сотрудника</label><input id="accessId" inputmode="numeric" placeholder="Например, 123456789"><label>Роль</label><select id="accessRole"><option>Следящий</option><option>Старший следящий</option><option>Куратор</option><option>Лидер организации</option></select><button class="btn full" onclick="addAccess()">Выдать доступ</button></div>
+<div class="panel"><b>Выданные доступы</b><div id="accessList" class="list" style="margin-top:10px"><div class="empty">Доступы пока не добавлены.</div></div></div>
+<div class="notice">В этой сборке роли отображаются как локальный список. Реальную проверку Telegram ID и ограничение действий должен выполнять сервер бота.</div>
+</section>
+</main>
+</div>
+<nav class="nav"><div class="navinner">
+<button class="active" data-view="home" onclick="go('home')"><span>⌂</span>Главная</button>
+<button data-view="players" onclick="go('players')"><span>♙</span>Игроки</button>
+<button data-view="norms" onclick="go('norms')"><span>▤</span>Нормы</button>
+<button data-view="reports" onclick="go('reports')"><span>▣</span>Отчёты</button>
+<button data-view="access" onclick="go('access')"><span>♧</span>Доступы</button>
+</div></nav>
+<div class="modal" id="modal"><div class="sheet"><button class="close" onclick="closeModal()">Закрыть</button><div id="modalContent"></div></div></div>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();tg.setHeaderColor('#111116');tg.setBackgroundColor('#0c0c11')}
+const $=id=>document.getElementById(id);
+let players=JSON.parse(localStorage.getItem('bc_players')||'[]'), norms=JSON.parse(localStorage.getItem('bc_norms')||'[]'), reports=JSON.parse(localStorage.getItem('bc_reports')||'[]'), access=JSON.parse(localStorage.getItem('bc_access')||'[]'), events=JSON.parse(localStorage.getItem('bc_events')||'[]');
+function save(){localStorage.setItem('bc_players',JSON.stringify(players));localStorage.setItem('bc_norms',JSON.stringify(norms));localStorage.setItem('bc_reports',JSON.stringify(reports));localStorage.setItem('bc_access',JSON.stringify(access));localStorage.setItem('bc_events',JSON.stringify(events));renderAll()}
+function log(s){events.unshift({s,t:new Date().toLocaleString('ru-RU')});events=events.slice(0,12)}
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(tg)tg.HapticFeedback?.selectionChanged()}
+function openModal(s){$('modalContent').innerHTML=s;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function openPlayer(p=null){let edit=p!==null;let x=edit?players[p]:{nick:'',org:'Правительство',role:'Следящий',date:new Date().toISOString().slice(0,10),normDone:0,normTotal:10,inactive:0,rep:0,second:false};openModal(`<h3>${edit?'Изменить карточку':'Новый игрок'}</h3><label>Игровой ник</label><input id="pNick" value="${esc(x.nick)}" placeholder="Nick_Name"><label>Организация</label><select id="pOrg">${['Правительство','ФСБ','ГИБДД','УМВД','МО','СМИ','ЦБ','ФСИН','Арзамасское ОПГ','Батыревское ОПГ','Лыткаринское ОПГ'].map(a=>`<option ${x.org===a?'selected':''}>${a}</option>`).join('')}</select><label>Должность</label><select id="pRole">${['Лидер организации','Следящий','Старший следящий','Куратор'].map(a=>`<option ${x.role===a?'selected':''}>${a}</option>`).join('')}</select><label>Дата назначения</label><input id="pDate" type="date" value="${x.date}"><div class="formgrid"><div><label>Норм выполнено</label><input id="pDone" type="number" min="0" value="${x.normDone}"></div><div><label>Всего норм</label><input id="pTotal" type="number" min="0" value="${x.normTotal}"></div><div><label>Дней неактивности</label><input id="pInactive" type="number" min="0" value="${x.inactive}"></div><div><label>Репутация</label><input id="pRep" type="number" value="${x.rep}"></div></div>${x.role==='Лидер организации'?`<label><input id="pSecond" type="checkbox" style="width:auto;margin-right:7px" ${x.second?'checked':''}> Одобрить второй срок после 25 дней</label>`:''}<button class="btn full" onclick="savePlayer(${edit?p:'null'})">Сохранить карточку</button>`)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function savePlayer(i){let role=$('pRole').value;let x={nick:$('pNick').value.trim(),org:$('pOrg').value,role,date:$('pDate').value,normDone:+$('pDone').value||0,normTotal:+$('pTotal').value||0,inactive:+$('pInactive').value||0,rep:+$('pRep').value||0,second:role==='Лидер организации'&&!!$('pSecond')?.checked};if(!x.nick||!x.date)return alert('Заполни ник и дату назначения.');if(i===null)players.push(x);else players[i]=x;log((i===null?'Добавлена карточка: ':'Обновлена карточка: ')+x.nick);closeModal();save()}
+function daysAt(x){return Math.max(0,Math.floor((Date.now()-new Date(x.date+'T00:00:00').getTime())/86400000))}
+function renderPlayers(){let q=($('playerSearch')?.value||'').toLowerCase(),arr=players.map((p,i)=>({...p,i})).filter(p=>(p.nick+' '+p.org).toLowerCase().includes(q));$('playerList').innerHTML=arr.length?arr.map(p=>{let d=daysAt(p),isL=p.role==='Лидер организации',left=isL?Math.max(0,25-d):null;return `<div class="person"><div class="avatar">${esc(p.nick.slice(0,1).toUpperCase())}</div><div class="info"><b>${esc(p.nick)}</b><small>${esc(p.org)} • ${esc(p.role)}</small><small>Нормы: ${p.normDone}/${p.normTotal} • Неактив: ${p.inactive} дн. • Репутация: ${p.rep}</small>${isL?`<small>${d>=25?(p.second?'Второй срок одобрен':'Срок 25 дней завершён — решение куратора'):'До решения по сроку: '+left+' дн.'}</small>`:''}</div><div class="days">${d}<small>дней</small><button class="btn secondary" style="padding:5px 8px;margin-top:5px" onclick="openPlayer(${p.i})">Изм.</button></div></div>`}).join(''):'<div class="empty">Игроки не найдены. Добавь первую карточку.</div>'}
+function openNorm(){openModal(`<h3>Обновить норму следящего</h3><label>Ник</label><input id="nNick" placeholder="Nick_Name"><div class="formgrid"><div><label>Выполнено</label><input id="nDone" type="number" value="0"></div><div><label>Всего</label><input id="nTotal" type="number" value="10"></div><div><label>Неактивность, дней</label><input id="nInactive" type="number" value="0"></div><div><label>Репутация</label><input id="nRep" type="number" value="0"></div></div><button class="btn full" onclick="saveNorm()">Сохранить</button>`)}
+function saveNorm(){let nick=$('nNick').value.trim();if(!nick)return alert('Укажи ник.');norms.unshift({nick,done:+$('nDone').value||0,total:+$('nTotal').value||0,inactive:+$('nInactive').value||0,rep:+$('nRep').value||0});log('Обновлены нормы: '+nick);closeModal();save()}
+function addReport(){let who=$('reportWho').value.trim(),body=$('reportBody').value.trim();if(!who||!body)return alert('Заполни сотрудника и содержание отчёта.');reports.unshift({type:$('reportType').value,who,body,date:new Date().toLocaleString('ru-RU')});log('Сохранён отчёт: '+who);$('reportWho').value='';$('reportBody').value='';save()}
+function addAccess(){let id=$('accessId').value.trim();if(!/^\d+$/.test(id))return alert('Введи числовой Telegram ID.');access.unshift({id,role:$('accessRole').value});log('Добавлен доступ: '+id);$('accessId').value='';save()}
+function renderAll(){let leaders=players.filter(p=>p.role==='Лидер организации'),due=leaders.filter(p=>daysAt(p)>=20).length,inactive=players.filter(p=>p.inactive>0).length;$('statPlayers').textContent=players.length;$('statLeaders').textContent=leaders.length;$('statDue').textContent=due;$('statInactive').textContent=inactive;$('eventCount').textContent=events.length+' записей';$('events').innerHTML=events.length?events.map(e=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #30303a"><span>${esc(e.s)}</span><small class="muted">${esc(e.t)}</small></div>`).join(''):'<div class="empty">Пока нет действий.</div>';renderPlayers();$('normList').innerHTML=norms.length?norms.map(n=>`<div class="person"><div class="avatar">✓</div><div class="info"><b>${esc(n.nick)}</b><small>Нормы: ${n.done}/${n.total} • Неактив: ${n.inactive} дн.</small></div><span class="pill ${n.done>=n.total?'green':'red'}">Реп. ${n.rep}</span></div>`).join(''):'<div class="empty">Данных пока нет.</div>';$('reportList').innerHTML=reports.length?reports.map(r=>`<div style="padding:9px 0;border-bottom:1px solid #30303a"><div class="row"><b>${esc(r.who)}</b><span class="pill">${esc(r.type)}</span></div><small class="muted">${esc(r.date)}</small><p style="margin:7px 0 0">${esc(r.body)}</p></div>`).join(''):'<div class="empty">Отчётов пока нет.</div>';$('accessList').innerHTML=access.length?access.map((a,i)=>`<div class="person"><div class="info"><b>ID ${esc(a.id)}</b><small>${esc(a.role)}</small></div><button class="btn secondary" onclick="removeAccess(${i})">Отозвать</button></div>`).join(''):'<div class="empty">Доступы пока не добавлены.</div>'}
+function removeAccess(i){if(confirm('Отозвать доступ?')){let a=access.splice(i,1)[0];log('Отозван доступ: '+a.id);save()}}
+renderAll();
+</script>
+</body></html>
